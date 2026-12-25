@@ -2,7 +2,6 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
-from backend.rag import build_rag_chain
 
 load_dotenv()
 
@@ -17,6 +16,13 @@ app.add_middleware(
 )
 
 active_chains = {}
+
+
+def build_rag_chain(video_id: str):
+    """Load the provider stack on the first video request."""
+    from backend.rag import build_rag_chain as build
+    return build(video_id)
+
 
 class InitializeRequest(BaseModel):
     video_id: str
